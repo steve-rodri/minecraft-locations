@@ -62,6 +62,10 @@ function RootLayoutNav() {
             <Stack>
               <Stack.Screen name="(app)" options={{ headerShown: false }} />
               <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+              <Stack.Screen
+                name="create-password"
+                options={{ headerShown: false }}
+              />
             </Stack>
             {/* <ReactQueryDevtools initialIsOpen={false} /> */}
           </QueryClientProvider>
