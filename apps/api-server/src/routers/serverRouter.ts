@@ -1,10 +1,10 @@
-import { publicProcedure, trpcRouter } from "../trpc"
+import { protectedProcedure, trpcRouter } from "../trpc"
 
 export const serverRouter = trpcRouter({
-  getServers: publicProcedure
+  getServers: protectedProcedure
     .meta({ description: "Gets a list of Servers" })
     .query(({ ctx }) => {
-      return ctx.serverRepo.getServers()
+      return ctx.serverRepo.getServers(ctx.user.id)
     }),
   // getServer: publicProcedure
   //   .meta({ description: "Gets a single Server" })

@@ -1,39 +1,39 @@
 import { z } from "zod"
-import { publicProcedure, trpcRouter } from "../trpc"
+import { protectedProcedure, trpcRouter } from "../trpc"
 import {
   createPointSchema,
   editPointSchema,
 } from "../interfaces/IPointRepository"
 
 export const pointRouter = trpcRouter({
-  getPoint: publicProcedure
+  getPoint: protectedProcedure
     .meta({ description: "Gets a single Point" })
     .input(z.object({ id: z.number() }))
     .query(({ ctx, input }) => {
-      return ctx.pointRepo.getPoint(input.id)
+      return ctx.pointRepo.getPoint(input.id, ctx.user.id)
     }),
-  getPoints: publicProcedure
+  getPoints: protectedProcedure
     .meta({ description: "Gets a list of Points" })
-    .input(z.object({ serverId: z.number().optional() }))
+    .input(z.object({ serverId: z.number() }))
     .query(({ ctx, input }) => {
-      return ctx.pointRepo.getPoints(input.serverId)
+      return ctx.pointRepo.getPoints(input.serverId, ctx.user.id)
     }),
-  createPoint: publicProcedure
+  createPoint: protectedProcedure
     .meta({ description: "Creates a Point" })
     .input(createPointSchema)
     .mutation(({ ctx, input }) => {
-      return ctx.pointRepo.createPoint(input)
+      return ctx.pointRepo.createPoint(input, ctx.user.id)
     }),
-  editPoint: publicProcedure
+  editPoint: protectedProcedure
     .meta({ description: "Edit a Point" })
     .input(editPointSchema)
     .mutation(({ ctx, input }) => {
-      return ctx.pointRepo.editPoint(input)
+      return ctx.pointRepo.editPoint(input, ctx.user.id)
     }),
-  deletePoint: publicProcedure
+  deletePoint: protectedProcedure
     .meta({ description: "Delete a Point" })
     .input(z.object({ id: z.number() }))
     .mutation(({ ctx, input }) => {
-      return ctx.pointRepo.deletePoint(input.id)
+      return ctx.pointRepo.deletePoint(input.id, ctx.user.id)
     }),
 })

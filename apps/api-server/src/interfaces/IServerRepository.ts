@@ -10,5 +10,5 @@ export const serverSchema = z.object({
 export type Server = z.infer<typeof serverSchema>
 
 export interface IServerRepository {
-  getServers(): Promise<Server[] | null>
+  getServers(userId: string): Promise<Server[] | null>
 }

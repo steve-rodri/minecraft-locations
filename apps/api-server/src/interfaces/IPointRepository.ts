@@ -35,9 +35,15 @@ export type CreatePointData = z.infer<typeof createPointSchema>
 export type EditPointData = z.infer<typeof editPointSchema>
 
 export interface IPointRepository {
-  getPoint(id?: number): Promise<PointWithServer | undefined>
-  getPoints(serverId: number): Promise<PointWithServer[]>
-  createPoint(args: CreatePointData): Promise<PointWithServer | undefined>
-  editPoint(args: EditPointData): Promise<PointWithServer | undefined>
-  deletePoint(id: number): Promise<{ success: boolean }>
+  getPoint(id: number, userId: string): Promise<PointWithServer | undefined>
+  getPoints(serverId: number, userId: string): Promise<PointWithServer[]>
+  createPoint(
+    args: CreatePointData,
+    userId: string,
+  ): Promise<PointWithServer | undefined>
+  editPoint(
+    args: EditPointData,
+    userId: string,
+  ): Promise<PointWithServer | undefined>
+  deletePoint(id: number, userId: string): Promise<{ success: boolean }>
 }
